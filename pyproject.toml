@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "nbformat"]
 
 [project.scripts]
 thermo-elastic-gaas = "thermo_elastic.cli:main"
