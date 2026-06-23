@@ -1,0 +1,27 @@
+{
+  "notebook_path": "/Users/elandahl/Projects/thermo_elastic_GaAs.ipynb",
+  "package_figure": "/Users/elandahl/Projects/thermo-elastic-gaas/results/validation_full.png",
+  "notebook_figure": "/Users/elandahl/Projects/thermo-elastic-gaas/results/notebook_validation.png",
+  "max_abs_diff": {
+    "displacement": 0.0,
+    "strain": 0.0,
+    "xrd_intensity": 0.0,
+    "T_e": 0.0,
+    "T_p": 0.0,
+    "T_s": 0.0
+  },
+  "notebook_summary": {
+    "max_displacement_nm": 0.09734307497794947,
+    "max_strain": 0.0032477302870388657,
+    "xrd_peak_angle_deg": 26.033535353535353,
+    "xrd_peak_log10_intensity": 1.938579009833772
+  },
+  "package_summary": {
+    "max_displacement_nm": 0.09734307497794947,
+    "max_strain": 0.0032477302870388657,
+    "xrd_peak_angle_deg": 26.033535353535353,
+    "xrd_peak_log10_intensity": 1.938579009833772,
+    "n_iter": 1200000,
+    "elastic_wave_reach_nm": 1417.95
+  }
+}
