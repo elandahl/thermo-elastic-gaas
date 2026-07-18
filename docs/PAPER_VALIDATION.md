@@ -15,6 +15,18 @@ transport across a metal-semiconductor interface.**
 - DOI: https://doi.org/10.1038/s41598-022-20715-5
 - Open access: https://www.nature.com/articles/s41598-022-20715-5
 
+### The target: published Figure 3
+
+![Published Sci. Rep. 2022 Figure 3](images/published_fig3_scirep_2022.png)
+
+*Figure 3 from Jo et al., Sci. Rep. **12**, 16606 (2022), reproduced under
+CC BY 4.0. This is the benchmark our simulations are compared against.* Note
+its three features: (1) near-interface **thermal diffusion** strain decaying
+over the first few hundred nm, (2) the **impulsive pulse train** — discrete
+acoustic echoes near the 8.5 μm wavefront at Δt = 1.8 ns, and (3) the inset
+GaAs (004) rocking curve (log intensity vs θ − θ_B) with a **thermal
+contribution** enhancing the lower-angle side.
+
 We are **not** attempting to reproduce Figure 2 (Si substrate). The XRD calculator
 in this repo is GaAs-only; Fig. 2 is a different material.
 
