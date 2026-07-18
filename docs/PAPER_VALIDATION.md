@@ -166,21 +166,41 @@ split repos as switchable options:
   TTM + FD near field, exact (dispersion-free) d'Alembert translation of the
   right-going wave into the far field. It recovers the discrete ~114 nm pulse
   train. See `strain-wave-simulation/docs/ACOUSTIC_MODELS.md`.
-- `xrd-strain-simulation` gained an `aps_7idc` Gaussian instrument option
-  (1.8 arcsec FWHM per the paper) plus fine angular sampling support. See
+- `xrd-strain-simulation` gained switchable instrument models plus fine
+  angular sampling support: `empirical` (the multi-Gaussian effective
+  resolution from this notebook; dominant σ ≈ 22 arcsec) and `aps_7idc` (the
+  paper's stated 1.8 arcsec APS 7ID-C resolution). See
   `xrd-strain-simulation/docs/INSTRUMENTS.md`.
 
 Cross-check figures from the 2×2 validation matrix (2 strain models × 2
 instruments, `strain-wave-simulation/scripts/validation_matrix.py`) are
-mirrored here for the record:
+mirrored here for the record.
+
+Strain models (near vs far field):
 
 ![strain model comparison](images/matrix_strain_far.png)
 
+Rocking curves — **panels are the instrument (angular blur), colors are the
+strain model** (both strain models appear in both panels):
+
 ![rocking curve matrix](images/matrix_rocking.png)
 
-The strain-model choice changes the rocking curve by ≤ 0.8 in log10 intensity,
-only in the weak shoulder at +50…+150 arcsec — confirming that the dispersion
-artifact never compromised the diffraction validation above.
+Two readings of the rocking-curve figure:
+
+- *Strain-model axis (colors within a panel):* the leapfrog vs d'Alembert
+  choice changes the curve by ≤ 0.8 in log10 intensity, only in the weak
+  shoulder at +50…+150 arcsec — confirming the dispersion artifact never
+  compromised the diffraction validation above.
+- *Instrument axis (left vs right panel):* the `empirical` effective
+  resolution (σ ≈ 22 arcsec) smooths the curve far more than `aps_7idc` at the
+  paper's stated 1.8 arcsec. **The empirical model matches the smoothness of
+  the published Fig. 3 curve better than the paper's own stated 1.8 arcsec
+  resolution does.** This means the published curve is broader than pure APS
+  7ID-C instrument response; the extra width is real sample/experiment/fit
+  broadening (mosaic spread, probe-depth averaging, beam divergence, energy
+  bandwidth, fit smoothing) that the empirical multi-Gaussian lumps together.
+  (The left panel's higher vertical position is a normalization artifact of the
+  empirical convolution, not physics.)
 
 ## Run log
 
