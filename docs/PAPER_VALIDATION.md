@@ -96,6 +96,36 @@ Note: the full-depth three-panel plot still shows the acoustic wavefront near
 ~8.5 μm at 1.8 ns. That is physically expected; Fig. 3 in the paper zooms on
 the near-interface thermal strain, so prefer the zoom figure for comparison.
 
+## Figures on published Fig. 3 axes
+
+`scripts/plot_fig3_comparison.py` replots the saved `results/paper_fig3_gaas.npz`
+(no re-simulation) onto axes that match the published figure:
+
+- **Strain, split z-axis** — two panels, z = 0–800 nm and z = 7900–8700 nm,
+  matching the two halves of the paper's broken z-axis.
+- **Diffracted intensity** — log scale (arb. units) vs `(θ − θ_Bragg)` in
+  arcsec over −200 to +200 arcsec. `θ_Bragg` is taken as the dominant substrate
+  Bragg peak of the computed curve (≈ 26.034°, consistent with the analytic
+  GaAs (004) 10 keV Bragg angle).
+
+```bash
+python scripts/plot_fig3_comparison.py
+```
+
+Reference copies checked in:
+
+- `docs/images/fig3_strain_split.png`
+- `docs/images/fig3_intensity_arcsec.png`
+
+![Strain vs z, split axis](images/fig3_strain_split.png)
+
+![Diffracted intensity vs theta - theta_Bragg](images/fig3_intensity_arcsec.png)
+
+Near-interface panel (0–800 nm) shows the thermal strain decaying over the first
+~300 nm of the substrate; the far panel (7900–8700 nm) shows the bipolar
+acoustic wavefront at 1.8 ns. The rocking curve shows the main Bragg peak at
+0 arcsec with the lower-angle (negative arcsec) intensity enhancement.
+
 ## Known limitations / next tuning knobs
 
 If the first run is qualitatively right but not quantitative:
