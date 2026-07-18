@@ -27,8 +27,13 @@ acoustic echoes near the 8.5 μm wavefront at Δt = 1.8 ns, and (3) the inset
 GaAs (004) rocking curve (log intensity vs θ − θ_B) with a **thermal
 contribution** enhancing the lower-angle side.
 
-We are **not** attempting to reproduce Figure 2 (Si substrate). The XRD calculator
-in this repo is GaAs-only; Fig. 2 is a different material.
+This repo (frozen at tag `paper-v1.0`) is GaAs-only and does not attempt Figure 2
+(Cr/Si substrate). Figure 2 is the **next paper target** and is being pursued in
+the split repositories, which need a Si (004) reflection calculator plus the
+Cr/Si strain case: see
+[`xrd-strain-simulation/docs/EXTERNAL_BENCHMARKS.md`](https://github.com/elandahl/xrd-strain-simulation)
+and the [Fig. 3 closure note](https://github.com/elandahl/xrd-strain-simulation)
+(`docs/FIG3_CLOSURE.md`) that records Fig. 2 as next.
 
 ## What “validation” means here
 
