@@ -68,7 +68,8 @@ python scripts/run.py --preset paper_fig3_gaas --no-show \
   --output results/paper_fig3_gaas.png
 ```
 
-Outputs (gitignored under `results/`; reference copies kept under `docs/`):
+Outputs (gitignored under `results/`; reference copies kept under `docs/` —
+see `docs/images/README.md` for a provenance index of every checked-in figure):
 
 | File | Contents |
 |------|----------|
@@ -125,6 +126,12 @@ Near-interface panel (0–800 nm) shows the thermal strain decaying over the fir
 ~300 nm of the substrate; the far panel (7900–8700 nm) shows the bipolar
 acoustic wavefront at 1.8 ns. The rocking curve shows the main Bragg peak at
 0 arcsec with the lower-angle (negative arcsec) intensity enhancement.
+
+> **Caveat on the far panel:** the ~35–55 nm oscillations behind the wavefront
+> are numerical dispersion of this repo's frozen solver, not physics — the
+> published Fig. 3 shows a discrete ~114 nm pulse train instead. See the
+> "Far-field strain discrepancy" section below and `docs/images/README.md`
+> for the corrected comparison (`matrix_strain_far.png`).
 
 ## Known limitations / next tuning knobs
 
