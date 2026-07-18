@@ -140,11 +140,54 @@ If the first run is qualitatively right but not quantitative:
 Record any retuned values and resulting metrics in
 `docs/paper_fig3_gaas_summary.json` / a dated subsection below.
 
+## Far-field strain discrepancy: diagnosis and resolution (2026-07-18)
+
+The one clear mismatch against the published Fig. 3 was in the far-field
+strain (z ≈ 7.9–8.5 μm): this code produces a chirped oscillatory wake
+(~35–55 nm wavelength) behind the wavefront, while the paper shows a discrete
+pulse train with ~114 nm spacing (Cr film round-trip echoes, amplitude ratio
+≈ 0.23 per echo).
+
+**Diagnosis:** numerical dispersion. The solver advances the elastic wave with
+the thermal-diffusion time step, giving an acoustic Courant number
+C = v·dt/dz ≈ 0.003. At small C the leapfrog scheme propagates short
+wavelengths slower than v; the error accumulates over the ~8.5 μm (~3200 cell)
+propagation path and smears the pulse train into the wake. The near-interface
+strain and the rocking curve are essentially unaffected (dispersion is a
+far-field, long-path effect and the X-ray extinction depth weights the near
+field).
+
+**Resolution (by design, outside this repo):** this repository is frozen as
+the notebook-faithful reference — the solver here is intentionally left
+unchanged, and the snapshot is tagged **`paper-v1.0`**. The fix lives in the
+split repos as switchable options:
+
+- `strain-wave-simulation` gained the `ttm_dalembert_cr_gaas` model: identical
+  TTM + FD near field, exact (dispersion-free) d'Alembert translation of the
+  right-going wave into the far field. It recovers the discrete ~114 nm pulse
+  train. See `strain-wave-simulation/docs/ACOUSTIC_MODELS.md`.
+- `xrd-strain-simulation` gained an `aps_7idc` Gaussian instrument option
+  (1.8 arcsec FWHM per the paper) plus fine angular sampling support. See
+  `xrd-strain-simulation/docs/INSTRUMENTS.md`.
+
+Cross-check figures from the 2×2 validation matrix (2 strain models × 2
+instruments, `strain-wave-simulation/scripts/validation_matrix.py`) are
+mirrored here for the record:
+
+![strain model comparison](images/matrix_strain_far.png)
+
+![rocking curve matrix](images/matrix_rocking.png)
+
+The strain-model choice changes the rocking curve by ≤ 0.8 in log10 intensity,
+only in the weak shoulder at +50…+150 arcsec — confirming that the dispersion
+artifact never compromised the diffraction validation above.
+
 ## Run log
 
 | Date | Preset | Result | Notes |
 |------|--------|--------|-------|
 | 2026-07-18 | `paper_fig3_gaas` | Qualitatively consistent with Fig. 3 | Near-interface mean strain ~4.2e-5 (max ~9.0e-4). XRD lower-angle asymmetry = +0.40 (left − right mean log10 I). Acoustic front at 8508 nm as expected. See `docs/paper_fig3_gaas_summary.json`. |
+| 2026-07-18 | `paper_fig3_gaas` (split repos, 2×2 matrix) | Far-field pulse train recovered by `ttm_dalembert_cr_gaas` | Leapfrog wake dominant λ ≈ 55 nm vs d'Alembert echoes ≈ 100–114 nm; wavefront peak strain 2.9e-3 → 5.5e-3. Rocking curves differ ≤ 0.8 log10 in the +50…+150 arcsec shoulder only. |
 
 ## Related repositories
 
