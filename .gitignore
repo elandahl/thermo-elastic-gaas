@@ -18,3 +18,9 @@ results/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Local working notes / slides (not part of software release)
+*.key
+*.pptx
+*.key.zip
+

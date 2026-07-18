@@ -2,6 +2,13 @@
 
 Python package extracted from the `thermo_elastic_GaAs.ipynb` notebook. Simulates femtosecond laser heating of a Cr film on a GaAs substrate, computes elastic displacement and strain, then calculates the XRD rocking curve.
 
+This code implements the modeling approach used in:
+
+> Jo et al., *Sci. Rep.* **12**, 16606 (2022).  
+> DOI: [10.1038/s41598-022-20715-5](https://doi.org/10.1038/s41598-022-20715-5)
+
+See **[docs/PAPER_VALIDATION.md](docs/PAPER_VALIDATION.md)** for how we map paper parameters to this repo and how to reproduce **Figure 3 (GaAs)**. See [`CITATION.cff`](CITATION.cff) for citation metadata.
+
 ## For collaborators
 
 **Full setup, usage, and expected output:** see **[docs/GUIDE.md](docs/GUIDE.md)**
@@ -18,6 +25,14 @@ python scripts/run.py --no-show --output results/figure.png
 ```
 
 Compare your figure to the reference output in [`docs/images/expected_output.png`](docs/images/expected_output.png). With default parameters you should see `n_iter = 1200000` and elastic wave reach **1417.95 nm** printed to the console.
+
+### Reproduce Sci. Rep. Figure 3 (GaAs)
+
+```bash
+python scripts/run_paper_fig3.py --no-show
+```
+
+This uses the `paper_fig3_gaas` preset (80 nm Cr, 1.8 ns, paper G / k_s / σ_TBC mapping). Details and validation checklist: [docs/PAPER_VALIDATION.md](docs/PAPER_VALIDATION.md).
 
 ## Pipeline
 
@@ -75,8 +90,12 @@ docs/GUIDE.md   # Collaborator guide (setup, physics, expected output)
 ## Documentation
 
 - **[Collaborator guide](docs/GUIDE.md)** — download, setup, run instructions, physics overview, and reference output
-- **[Reference metrics](docs/reference_outputs.json)** — numeric values to verify a correct run
+- **[Paper validation](docs/PAPER_VALIDATION.md)** — Sci. Rep. 2022 citation, Fig. 3 parameter mapping, run log
+- **[Reference metrics](docs/reference_outputs.json)** — numeric values to verify the default (notebook) run
+- **[CITATION.cff](CITATION.cff)** — citation metadata for the Scientific Reports paper
 
 ## Source notebook
 
 The original notebook lives at `~/Projects/thermo_elastic_GaAs.ipynb`.
+
+Local slide decks / Keynote files under `docs/` (if present) are working notes and are not part of the validated software release.

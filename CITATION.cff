@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+title: "thermo-elastic-gaas"
+message: "If you use this software, please cite the Scientific Reports paper below."
+type: software
+authors:
+  - family-names: Landahl
+    given-names: Eric C.
+    affiliation: DePaul University
+  - family-names: Jo
+    given-names: Wonhyuk
+  - family-names: Kee
+    given-names: Jungyun
+  - family-names: Lee
+    given-names: Sooheyong
+  - family-names: Lee
+    given-names: Dong Ryeol
+repository-code: "https://github.com/elandahl/thermo-elastic-gaas"
+license: MIT
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Jo
+      given-names: Wonhyuk
+    - family-names: Kee
+      given-names: Jungyun
+    - family-names: Kim
+      given-names: Kooktea
+    - family-names: Landahl
+      given-names: Eric C.
+    - family-names: Longbons
+      given-names: Grace
+    - family-names: Walko
+      given-names: Donald A.
+    - family-names: Wen
+      given-names: Haidan
+    - family-names: Lee
+      given-names: Dong Ryeol
+    - family-names: Lee
+      given-names: Sooheyong
+  title: "Structural measurement of electron-phonon coupling and electronic thermal transport across a metal-semiconductor interface"
+  journal: "Scientific Reports"
+  year: 2022
+  volume: "12"
+  issue: "16606"
+  doi: "10.1038/s41598-022-20715-5"
+  url: "https://www.nature.com/articles/s41598-022-20715-5"

@@ -224,6 +224,9 @@ docs/
 
 ---
 
-## Questions?
+## Documentation
 
-Open an issue on GitHub or contact the repository maintainer.
+- This guide: setup and default run
+- [Paper validation](PAPER_VALIDATION.md): Sci. Rep. 2022 / Figure 3 reproduction
+- [Reference metrics](reference_outputs.json): default-run numeric checks
+
